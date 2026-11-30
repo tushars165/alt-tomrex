@@ -1,0 +1,519 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme inline {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Sora", "Manrope", sans-serif;
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-brand-foreground: var(--accent-brand-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-glow: var(--brand-glow);
+  --shadow-card: 0 1px 2px oklch(0.3 0.05 210 / 5%), 0 10px 30px -12px oklch(0.3 0.08 210 / 18%);
+  --shadow-glow: 0 12px 40px -12px oklch(0.6 0.15 200 / 55%);
+}
+
+:root {
+  --radius: 0.85rem;
+  --background: oklch(0.975 0.008 210);
+  --foreground: oklch(0.24 0.035 230);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 230);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.035 230);
+  --primary: oklch(0.48 0.12 205);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.02 205);
+  --secondary-foreground: oklch(0.3 0.06 210);
+  --muted: oklch(0.96 0.01 210);
+  --muted-foreground: oklch(0.52 0.03 225);
+  --accent: oklch(0.95 0.03 200);
+  --accent-foreground: oklch(0.3 0.08 210);
+  --accent-brand: oklch(0.6 0.13 200);
+  --accent-brand-foreground: oklch(0.99 0 0);
+  --brand-deep: oklch(0.26 0.06 220);
+  --brand-glow: oklch(0.78 0.14 190);
+  --warning: oklch(0.87 0.17 92);
+  --warning-foreground: oklch(0.28 0.06 70);
+  --success: oklch(0.65 0.15 160);
+  --success-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.012 210);
+  --input: oklch(0.9 0.015 210);
+  --ring: oklch(0.6 0.13 200);
+  --chart-1: oklch(0.6 0.13 200);
+  --chart-2: oklch(0.7 0.14 170);
+  --chart-3: oklch(0.48 0.12 220);
+  --chart-4: oklch(0.82 0.15 85);
+  --chart-5: oklch(0.65 0.18 30);
+  --sidebar: oklch(0.26 0.06 220);
+  --sidebar-foreground: oklch(0.9 0.02 210);
+  --sidebar-primary: oklch(0.78 0.14 190);
+  --sidebar-primary-foreground: oklch(0.2 0.05 220);
+  --sidebar-accent: oklch(0.34 0.07 215);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.78 0.14 190);
+  --gradient-brand: linear-gradient(135deg, oklch(0.42 0.11 215), oklch(0.6 0.13 200) 55%, oklch(0.76 0.14 185));
+  --gradient-sidebar: linear-gradient(180deg, oklch(0.28 0.065 220), oklch(0.2 0.05 225));
+}
+
+@utility kiosk-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-gradient-sidebar {
+  background-image: var(--gradient-sidebar);
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--card) 75%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+@utility animate-rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.dark {
+  --background: oklch(0.17 0.03 225);
+  --foreground: oklch(0.95 0.01 210);
+  --card: oklch(0.22 0.035 225);
+  --card-foreground: oklch(0.95 0.01 210);
+  --popover: oklch(0.22 0.035 225);
+  --popover-foreground: oklch(0.95 0.01 210);
+  --primary: oklch(0.62 0.12 200);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.29 0.04 220);
+  --secondary-foreground: oklch(0.95 0.01 210);
+  --muted: oklch(0.26 0.035 225);
+  --muted-foreground: oklch(0.72 0.03 215);
+  --accent: oklch(0.3 0.05 215);
+  --accent-foreground: oklch(0.96 0.01 210);
+  --accent-brand: oklch(0.72 0.13 195);
+  --accent-brand-foreground: oklch(0.2 0.04 220);
+  --brand-deep: oklch(0.18 0.04 225);
+  --brand-glow: oklch(0.78 0.14 190);
+  --warning: oklch(0.82 0.16 90);
+  --warning-foreground: oklch(0.25 0.05 70);
+  --success: oklch(0.72 0.15 160);
+  --destructive: oklch(0.68 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 28%);
+  --ring: oklch(0.72 0.13 195);
+  --sidebar: oklch(0.2 0.045 225);
+  --sidebar-foreground: oklch(0.9 0.02 210);
+  --sidebar-primary: oklch(0.78 0.14 190);
+  --sidebar-primary-foreground: oklch(0.2 0.05 220);
+  --sidebar-accent: oklch(0.3 0.06 215);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.78 0.14 190);
+  --gradient-brand: linear-gradient(135deg, oklch(0.36 0.1 215), oklch(0.52 0.12 200) 55%, oklch(0.68 0.13 185));
+  --gradient-sidebar: linear-gradient(180deg, oklch(0.22 0.05 225), oklch(0.15 0.035 228));
+  color-scheme: dark;
+}
+
+/* Text size and motion preferences from Settings > Appearance. */
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Chrome forces black text (color: ... !important) on autofilled, previewed and selected inputs, which is
+   * unreadable on dark surfaces. -webkit-text-fill-color is what actually paints the text and the browser's
+   * !important color can't override it. :not(:placeholder-shown) limits this to inputs that hold a value, so
+   * placeholders keep their muted color.
+   */
+  input:not(:placeholder-shown),
+  textarea:not(:placeholder-shown) {
+    -webkit-text-fill-color: var(--foreground);
+  }
+
+  /*
+   * Keep browser autofill from painting inputs light (most visible in dark mode). Chrome's own autofill
+   * background can't be overridden, so cover it with an inset shadow. !important is required: inputs
+   * carry a shadow utility (later layer) that would otherwise replace this one.
+   */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:autofill,
+  input:autofill:hover,
+  input:autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    box-shadow: 0 0 0 1000px var(--card) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--card) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    caret-color: var(--foreground);
+    /* Stop the browser's light autofill color painting under the translucent border, which made it look brighter. */
+    background-clip: padding-box !important;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Turns a table into stacked label/value rows on phones; cells need a data-label. */
+@media (max-width: 639px) {
+  .table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-stack,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: 100%;
+  }
+  .table-stack tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-stack td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.375rem 1rem;
+    text-align: right;
+  }
+  .table-stack td:empty {
+    display: none;
+  }
+  .table-stack td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-align: left;
+  }
+}
+
+/* Slim, rounded scrollbars: no arrow buttons, soft thumb that follows the theme. */
+:root {
+  color-scheme: light;
+  --sb-thumb: color-mix(in oklab, var(--foreground) 26%, transparent);
+  --sb-thumb-hover: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+/* Light thumb for scroll areas on the dark sidebar / mobile menu. */
+@utility scroll-dark {
+  --sb-thumb: oklch(1 0 0 / 28%);
+  --sb-thumb-hover: oklch(1 0 0 / 48%);
+}
+
+/*
+ * Chrome, Edge, Opera, Brave and Safari (macOS) use ::-webkit-scrollbar.
+ * Only for mouse/trackpad: touch devices (phones, tablets) keep their native overlay
+ * scrollbars, and forced-colors (Windows high contrast) is left alone for accessibility.
+ */
+@media (pointer: fine) and (not (forced-colors: active)) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--sb-thumb);
+    background-clip: content-box;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sb-thumb-hover);
+  }
+
+  /*
+   * Firefox has no ::-webkit-scrollbar. Gated to Firefox because Chromium ignores the
+   * ::-webkit-scrollbar rules above (and brings back arrow buttons) once these are set.
+   */
+  @supports (-moz-appearance: none) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--sb-thumb) transparent !important;
+    }
+  }
+}
+
+/* Flowing line art. Used as a mask so the line color follows whatever background color the element sets. */
+@utility lines-mask {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M-120 40 C 140 -100%2C 300 190%2C 520 30 S 820 -130%2C 940 10'/%3E%3Cpath d='M-120 92 C 140 -48%2C 300 242%2C 520 82 S 820 -78%2C 940 62'/%3E%3Cpath d='M-120 144 C 140 4%2C 300 294%2C 520 134 S 820 -26%2C 940 114'/%3E%3Cpath d='M-120 196 C 140 56%2C 300 346%2C 520 186 S 820 26%2C 940 166'/%3E%3Cpath d='M-120 248 C 140 108%2C 300 398%2C 520 238 S 820 78%2C 940 218'/%3E%3Cpath d='M-120 300 C 140 160%2C 300 450%2C 520 290 S 820 130%2C 940 270'/%3E%3Cpath d='M-120 352 C 140 212%2C 300 502%2C 520 342 S 820 182%2C 940 322'/%3E%3Cpath d='M-120 404 C 140 264%2C 300 554%2C 520 394 S 820 234%2C 940 374'/%3E%3Cpath d='M-120 456 C 140 316%2C 300 606%2C 520 446 S 820 286%2C 940 426'/%3E%3Cpath d='M-120 508 C 140 368%2C 300 658%2C 520 498 S 820 338%2C 940 478'/%3E%3Cpath d='M-120 560 C 140 420%2C 300 710%2C 520 550 S 820 390%2C 940 530'/%3E%3Cpath d='M-120 612 C 140 472%2C 300 762%2C 520 602 S 820 442%2C 940 582'/%3E%3Cpath d='M-120 664 C 140 524%2C 300 814%2C 520 654 S 820 494%2C 940 634'/%3E%3Cpath d='M-120 716 C 140 576%2C 300 866%2C 520 706 S 820 546%2C 940 686'/%3E%3Cpath d='M-120 768 C 140 628%2C 300 918%2C 520 758 S 820 598%2C 940 738'/%3E%3Cpath d='M-120 820 C 140 680%2C 300 970%2C 520 810 S 820 650%2C 940 790'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M-120 40 C 140 -100%2C 300 190%2C 520 30 S 820 -130%2C 940 10'/%3E%3Cpath d='M-120 92 C 140 -48%2C 300 242%2C 520 82 S 820 -78%2C 940 62'/%3E%3Cpath d='M-120 144 C 140 4%2C 300 294%2C 520 134 S 820 -26%2C 940 114'/%3E%3Cpath d='M-120 196 C 140 56%2C 300 346%2C 520 186 S 820 26%2C 940 166'/%3E%3Cpath d='M-120 248 C 140 108%2C 300 398%2C 520 238 S 820 78%2C 940 218'/%3E%3Cpath d='M-120 300 C 140 160%2C 300 450%2C 520 290 S 820 130%2C 940 270'/%3E%3Cpath d='M-120 352 C 140 212%2C 300 502%2C 520 342 S 820 182%2C 940 322'/%3E%3Cpath d='M-120 404 C 140 264%2C 300 554%2C 520 394 S 820 234%2C 940 374'/%3E%3Cpath d='M-120 456 C 140 316%2C 300 606%2C 520 446 S 820 286%2C 940 426'/%3E%3Cpath d='M-120 508 C 140 368%2C 300 658%2C 520 498 S 820 338%2C 940 478'/%3E%3Cpath d='M-120 560 C 140 420%2C 300 710%2C 520 550 S 820 390%2C 940 530'/%3E%3Cpath d='M-120 612 C 140 472%2C 300 762%2C 520 602 S 820 442%2C 940 582'/%3E%3Cpath d='M-120 664 C 140 524%2C 300 814%2C 520 654 S 820 494%2C 940 634'/%3E%3Cpath d='M-120 716 C 140 576%2C 300 866%2C 520 706 S 820 546%2C 940 686'/%3E%3Cpath d='M-120 768 C 140 628%2C 300 918%2C 520 758 S 820 598%2C 940 738'/%3E%3Cpath d='M-120 820 C 140 680%2C 300 970%2C 520 810 S 820 650%2C 940 790'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ---------- Dialog motion ---------- */
+@keyframes dialog-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@utility animate-dialog-pop {
+  animation: dialog-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Icon badge: pops in with a small twist. */
+@keyframes icon-pop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-14deg); }
+  65% { opacity: 1; transform: scale(1.12) rotate(3deg); }
+  100% { opacity: 1; transform: none; }
+}
+@utility animate-icon-pop {
+  animation: icon-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
+}
+
+/* A soft ring that radiates from an icon (used on confirm dialogs). */
+@keyframes soft-ring {
+  from { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5); }
+  to { box-shadow: 0 0 0 16px rgb(255 255 255 / 0); }
+}
+@utility animate-soft-ring {
+  animation: soft-ring 1.4s ease-out 0.5s 2;
+}
+
+/* One light sweep across the hero header when a dialog opens. */
+@keyframes sheen {
+  to { transform: translateX(100%); }
+}
+.hero-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 32%, rgb(255 255 255 / 0.3) 50%, transparent 68%);
+  transform: translateX(-100%);
+  animation: sheen 1.2s ease-out 0.3s 1 forwards;
+}
+
+/* Body content rises in one after another. The header (child 1) and close button animate on their own. */
+@keyframes item-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.dialog-stagger > :nth-child(2):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.12s; }
+.dialog-stagger > :nth-child(3):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.18s; }
+.dialog-stagger > :nth-child(4):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.24s; }
+.dialog-stagger > :nth-child(5):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.30s; }
+.dialog-stagger > :nth-child(6):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.36s; }
+.dialog-stagger > :nth-child(7):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.42s; }
+.dialog-stagger > :nth-child(8):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.48s; }
+.dialog-stagger > :nth-child(9):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.54s; }
+.dialog-stagger > :nth-child(10):not(button) { animation: item-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.60s; }
+
+/* Primary button: a highlight glides across on hover. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+
+/* Animated success check (SVG stroke draw). */
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ring-out {
+  from { opacity: 0.5; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.8); }
+}
+.check-circle {
+  stroke-dasharray: 152;
+  stroke-dashoffset: 152;
+  animation: draw 0.6s ease-out 0.3s forwards;
+}
+.check-path {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: draw 0.4s ease-out 0.8s forwards;
+}
+.check-ring {
+  animation: ring-out 0.9s ease-out 0.9s both;
+}
+
+/* Honour reduced motion: show everything immediately. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-delay: 0s !important;
+}
+
+/* Gentle idle float for empty-state art. */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@utility animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ---------- Premium cards and page motion ---------- */
+.card-premium {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  background-color: var(--card);
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--accent-brand) 6%, transparent), transparent 55%);
+}
+/* A thin brand line along the top edge that lights up on hover. */
+.card-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card-premium:hover::before,
+.card-premium:focus-visible::before,
+.card-premium.is-featured::before {
+  opacity: 1;
+}
+
+/* Direct children of a page rise in one after another. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-stagger > :nth-child(1) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.00s; }
+.rise-stagger > :nth-child(2) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.04s; }
+.rise-stagger > :nth-child(3) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.08s; }
+.rise-stagger > :nth-child(4) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.12s; }
+.rise-stagger > :nth-child(5) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.16s; }
+.rise-stagger > :nth-child(6) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.20s; }
+.rise-stagger > :nth-child(7) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.24s; }
+.rise-stagger > :nth-child(8) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.28s; }
+.rise-stagger > :nth-child(9) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.32s; }
+.rise-stagger > :nth-child(10) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.36s; }
+.rise-stagger > :nth-child(11) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.40s; }
+.rise-stagger > :nth-child(12) { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.44s; }
